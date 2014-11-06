@@ -13,7 +13,7 @@ opkg install /root/shadowsocks-libev-polarssl_1.4.8-1_ar71xx.ipk
 
 配置 ss
 
-# cat /etc/ss-redir.json 
+<pre><code># cat /etc/ss-redir.json 
 {
         "server": "server.com",
         "server_port": 1234,
@@ -21,20 +21,20 @@ opkg install /root/shadowsocks-libev-polarssl_1.4.8-1_ar71xx.ipk
         "password": "password",
         "method": "rc4-md5"
 }
-
+</code></pre>
 
 配置ss 透明代理
-# cat /etc/ss-redir.json 
+<pre><code># cat /etc/ss-redir.json 
 {
         "server": "server.com",
         "server_port": 7911,
         "local_port": 1081,
         "password": "password",
         "method": "rc4-md5"
-}
+}</code></pre>
 
 修改默认 ss 启动脚本
-root@ViVAWrt:/etc/config# cat /etc/init.d/shadowsocks 
+<pre><code>root@ViVAWrt:/etc/config# cat /etc/init.d/shadowsocks 
 #!/bin/sh /etc/rc.common
 
 START=95
@@ -61,7 +61,7 @@ stop() {
 
         # Proxy Mode
         #service_stop /usr/bin/ss-redir
-}
+}</code></pre>
 
 
 安装ipset 
@@ -82,7 +82,7 @@ iptables -t nat -A PREROUTING -p tcp -m set --match-set setmefree dst -j REDIREC
 
 
 设置 dnsmasq / ipset, dns 污染直接使用 opendns 的 dnscrypt
-# cat /etc/dnsmasq.d/ipset.shadowsocks.org 
+<pre><code># cat /etc/dnsmasq.d/ipset.shadowsocks.org 
 server=/.shadowsocks.org/208.67.220.220#443
 ipset=/.shadowsocks.org/setmefree
 
@@ -151,8 +151,9 @@ ipset=/.t.co/setmefree
 ipset=/.bitly.com/setmefree
 ipset=/.twimg.com/setmefree
 ipset=/.tinypic.com/setmefree
-ipset=/.yfrog.com/setmefree
+ipset=/.yfrog.com/setmefree</code></pre>
 
+重启服务
 /etc/init.d/dnsmasq restart
 /etc/init.d/firewall restart
 
@@ -166,7 +167,7 @@ http://hong.im/2014/03/16/configure-an-openwrt-based-router-to-use-shadowsocks-a
 动态DDNS
 
 
-config service "systemns"
+<pre><code>config service "systemns"
     option enabled "1"
     option interface "wan"
 
@@ -202,7 +203,7 @@ config service "changeip"
     option check_interval "5"                                   
     option check_unit "minutes"                                 
     option update_url "http://[USERNAME]:[PASSWORD]@nic.changeip.com/nic/update?u=[USERNAME]&p=[PASSWORD]&cmd=update&hostname=[DOMAIN]&ip=[IP]" 
-
+</code></pre>
 debug ddns
 /usr/lib/ddns/dynamic_dns_updater.sh changeip
 /usr/lib/ddns/dynamic_dns_updater.sh systemns
