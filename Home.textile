@@ -67,7 +67,7 @@ stop() {
 </code></pre>
 
 
-安装ipset 
+安装ipset, 这里会有些许报错可以无视，重启路由就能正确加载到 kernel
 opkg update
 opkg install kmod-ipt-ipset ipset ipset-dns
 
