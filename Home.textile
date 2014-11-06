@@ -6,6 +6,9 @@ opkg update
 opkg install openssh-sftp-server
 
 sftp 上传 ss 客户端，然后本地安装
+dowonload from: http://shadowsocks.org/en/download/clients.html
+http://shadowsocks.org/nightly/shadowsocks-libev-polarssl_1.4.8-1_ar71xx.ipk
+
 opkg install /root/shadowsocks-libev-polarssl_1.4.8-1_ar71xx.ipk
 
 或在线安装
@@ -158,6 +161,10 @@ ipset=/.yfrog.com/setmefree</code></pre>
 /etc/init.d/dnsmasq restart
 /etc/init.d/firewall restart
 /etc/init.d/shadowsocks restart
+
+
+测试:
+用浏览器访问 http://www.whereisip.net/ 出现你 ss server 的 IP 地址表示成功。
 
 参考资料
 http://blog.berry10086.com/Tech/Openwrt/openwrt-shadowsocks-ipset/
