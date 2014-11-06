@@ -17,8 +17,8 @@ opkg install opkg install shadowsocks-libev-polarssl
 /etc/init.d/shadowsocks enable
 
 配置 ss
-
-<pre><code># cat /etc/ss-redir.json 
+vi /etc/shadowsocks.json
+<pre><code>
 {
         "server": "server.com",
         "server_port": 1234,
@@ -29,7 +29,8 @@ opkg install opkg install shadowsocks-libev-polarssl
 </code></pre>
 
 配置ss 透明代理
-<pre><code># cat /etc/ss-redir.json 
+vi /etc/ss-redir.json
+<pre><code> 
 {
         "server": "server.com",
         "server_port": 7911,
