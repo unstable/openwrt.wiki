@@ -22,7 +22,7 @@ opkg install opkg install shadowsocks-libev-polarssl
 {
         "server": "server.com",
         "server_port": 1234,
-        "local_port": 1081,
+        "local_port": 1080,
         "password": "password",
         "method": "rc4-md5"
 }
@@ -39,7 +39,7 @@ opkg install opkg install shadowsocks-libev-polarssl
 }</code></pre>
 
 修改默认 ss 启动脚本
-root@ViVAWrt:/etc/config# cat /etc/init.d/shadowsocks 
+vi /etc/init.d/shadowsocks 
 <pre><code>
 #!/bin/sh /etc/rc.common
 
@@ -75,8 +75,8 @@ opkg install dnsmasq-full
 
 设置 firewall
 cat /etc/firewall.user
-ipset -N setmefree iphash
-iptables -t nat -A PREROUTING -p tcp -m set --match-set setmefree dst -j REDIRECT --to-port 1081
+<pre><code>ipset -N setmefree iphash
+iptables -t nat -A PREROUTING -p tcp -m set --match-set setmefree dst -j REDIRECT --to-port 1081</code></pre>
 
 
 
@@ -165,14 +165,14 @@ http://hong.im/2014/03/16/configure-an-openwrt-based-router-to-use-shadowsocks-a
 
 动态DDNS
 
-
+vi /etc/config/ddns
 <pre><code>config service "systemns"
     option enabled "1"
     option interface "wan"
 
     option service_name "system-ns.com"
-    option DOMAIN "viva.system-ns.net"
-    option PASSWORD "29317951d9139d957887451543c19a3f"
+    option DOMAIN "bar.system-ns.net"
+    option PASSWORD "1290839120830921839018"
 
     option ip_source "network"
     option ip_network "wan"
@@ -190,9 +190,9 @@ config service "changeip"
     option interface "wan"
  
     option service_name "changeip.com"                                 
-    option DOMAIN "viva.dhcp.biz"                              
-    option PASSWORD "vvvvvv"              
-    option USERNAME "unstable@gmail.com"
+    option DOMAIN "foo.changie.com"                              
+    option PASSWORD "password"              
+    option USERNAME "abcde@gmail.com"
  
     option ip_source "network"                                     
     option ip_network "wan"                                       
