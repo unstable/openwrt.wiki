@@ -75,14 +75,15 @@ opkg install dnsmasq-full
 
 
 设置 firewall
-cat /etc/firewall.user
+vi /etc/firewall.user
 <pre><code>ipset -N setmefree iphash
 iptables -t nat -A PREROUTING -p tcp -m set --match-set setmefree dst -j REDIRECT --to-port 1081</code></pre>
 
 
 
-设置 dnsmasq / ipset, dns 污染直接使用 opendns 的 dnscrypt
-<pre><code># cat /etc/dnsmasq.d/ipset.shadowsocks.org 
+设置 dnsmasq / ipset, 防止 dns 污染直接使用 opendns 的 dnscrypt
+vi /etc/dnsmasq.conf
+<pre><code> 
 server=/.shadowsocks.org/208.67.220.220#443
 ipset=/.shadowsocks.org/setmefree
 
