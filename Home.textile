@@ -34,7 +34,8 @@ opkg install /root/shadowsocks-libev-polarssl_1.4.8-1_ar71xx.ipk
 }</code></pre>
 
 修改默认 ss 启动脚本
-<pre><code>root@ViVAWrt:/etc/config# cat /etc/init.d/shadowsocks 
+root@ViVAWrt:/etc/config# cat /etc/init.d/shadowsocks 
+<pre><code>
 #!/bin/sh /etc/rc.common
 
 START=95
@@ -46,22 +47,15 @@ SERVICE_DAEMONIZE=1
 CONFIG=/etc/shadowsocks.json
 
 start() {
-        # Client Mode
         service_start /usr/bin/ss-local -c $CONFIG
         service_start /usr/bin/ss-redir -c /etc/ss-redir.json
-
-        # Proxy Mode
-        #service_start /usr/bin/ss-redir -c $CONFIG
 }
 
 stop() {
-        # Client Mode
         service_stop /usr/bin/ss-local
         service_stop /usr/bin/ss-redir
-
-        # Proxy Mode
-        #service_stop /usr/bin/ss-redir
-}</code></pre>
+}
+</code></pre>
 
 
 安装ipset 
