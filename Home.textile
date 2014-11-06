@@ -157,6 +157,7 @@ ipset=/.yfrog.com/setmefree</code></pre>
 重启服务
 /etc/init.d/dnsmasq restart
 /etc/init.d/firewall restart
+/etc/init.d/shadowsocks restart
 
 参考资料
 http://blog.berry10086.com/Tech/Openwrt/openwrt-shadowsocks-ipset/
