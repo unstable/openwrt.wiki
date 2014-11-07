@@ -172,9 +172,30 @@ crontab -e
 测试:
 用浏览器访问 http://www.whereisip.net/ 出现你 ss server 的 IP 地址表示成功。
 
+Not working?
+1. 检查 ss 有无监听
+# netstat -nlpt|grep 108
+tcp        0      0 0.0.0.0:1080            0.0.0.0:*               LISTEN      5330/ss-local
+tcp        0      0 0.0.0.0:1081            0.0.0.0:*               LISTEN      5332/ss-redir
+
+2. ipset 模块有无加载
+# lsmod |grep ip_set
+ip_set                 21172 12 xt_set
+ip_set_bitmap_ip        6016  0 
+ip_set_bitmap_ipmac     5808  0 
+ip_set_bitmap_port      5312  0 
+ip_set_hash_ip         14944  1 
+ip_set_hash_ipport     15680  0 
+ip_set_hash_ipportip   16560  0 
+ip_set_hash_ipportnet   21584  0 
+ip_set_hash_net        18576  0 
+ip_set_hash_netiface   20704  0 
+ip_set_hash_netport    20240  0 
+ip_set_list_set         6688  0 
+nfnetlink               2491  2 ip_set
+
 参考资料
 http://blog.berry10086.com/Tech/Openwrt/openwrt-shadowsocks-ipset/
-
 http://hong.im/2014/03/16/configure-an-openwrt-based-router-to-use-shadowsocks-and-redirect-foreign-traffic/
 
 
