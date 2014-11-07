@@ -66,6 +66,8 @@ stop() {
 }
 </code></pre>
 
+启动 ss
+/etc/init.d/shadowsocks start
 
 安装ipset, 这里会有些许报错可以无视，重启路由就能正确加载到 kernel
 opkg update
@@ -165,7 +167,7 @@ ipset=/.yfrog.com/setmefree</code></pre>
 
 ss client 监控和自动重启服务
 crontab -e
-*/2 * * * * isfound=$(ps | grep "ss-redir" | grep -v "grep"); if [ -z "$isfound" ]; then echo "$(date): restart ss-redir...">/tmp/log/ss-monitor.log && /etc/init.d/shadowsocks restart; fi
+<pre><code>*/2 * * * * isfound=$(ps | grep "ss-redir" | grep -v "grep"); if [ -z "$isfound" ]; then echo "$(date): restart ss-redir...">/tmp/log/ss-monitor.log && /etc/init.d/shadowsocks restart; fi</code></pre>
 
 测试:
 用浏览器访问 http://www.whereisip.net/ 出现你 ss server 的 IP 地址表示成功。
