@@ -14,7 +14,7 @@ opkg install /root/shadowsocks-libev-polarssl_1.4.8-1_ar71xx.ipk
 或在线安装
 opkg update
 opkg list|grep shadowsocks
-opkg install opkg install shadowsocks-libev-polarssl
+opkg install shadowsocks-client
 
 开机启动 ss
 /etc/init.d/shadowsocks enable
