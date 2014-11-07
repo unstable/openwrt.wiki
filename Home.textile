@@ -90,8 +90,8 @@ vi /etc/dnsmasq.conf
 server=/.shadowsocks.org/208.67.220.220#443
 ipset=/.shadowsocks.org/setmefree
 
-server=/www.whatismyip.com/
-ipset=/www.whatismyip.com/setmefree
+server=/.opendns.com/208.67.222.222#443
+ipset=/.opendns.com/setmefree
 
 server=/www.whereisip.net/208.67.222.222#443
 ipset=/www.whereisip.net/setmefree
