@@ -166,6 +166,7 @@ ipset=/.yfrog.com/setmefree</code></pre>
 ss client 监控和自动重启服务
 crontab -e
 */2 * * * * isfound=$(ps | grep "ss-redir" | grep -v "grep"); if [ -z "$isfound" ]; then echo "$(date): restart ss-redir...">/tmp/log/ss-monitor.log && /etc/init.d/shadowsocks restart; fi
+
 测试:
 用浏览器访问 http://www.whereisip.net/ 出现你 ss server 的 IP 地址表示成功。
 
