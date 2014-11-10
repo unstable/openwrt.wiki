@@ -89,14 +89,27 @@ iptables -t nat -A PREROUTING -p tcp -m set --match-set setmefree dst -j REDIREC
 设置 dnsmasq / ipset, 防止 dns 污染直接使用 opendns 的 dnscrypt
 vi /etc/dnsmasq.conf
 <pre><code> 
+address=/gs2.ww.prod.dl.playstation.net/63.219.18.168
+
 server=/.shadowsocks.org/208.67.220.220#443
 ipset=/.shadowsocks.org/setmefree
 
 server=/.opendns.com/208.67.222.222#443
+server=/.openvpn.net/208.67.222.222#443
 ipset=/.opendns.com/setmefree
+ipset=/.openvpn.net/setmefree
 
 server=/www.whereisip.net/208.67.222.222#443
 ipset=/www.whereisip.net/setmefree
+
+
+#instagram.com
+server=/.instagram.com/208.67.222.222#443
+server=/.cloudfront.net/208.67.222.222#443
+server=/cdninstagram.com/208.67.222.222#443
+ipset=/.instagram.com/setmefree
+ipset=/.cloudfront.net/setmefree
+ipset=/cdninstagram.com/setmefree
 
 #Google and Youtube
 server=/.google.com/208.67.222.222#443
