@@ -216,6 +216,7 @@ http://hong.im/2014/03/16/configure-an-openwrt-based-router-to-use-shadowsocks-a
 动态DDNS
 
 vi /etc/config/ddns
+
 <pre><code>config service "systemns"
     option enabled "1"
     option interface "wan"
@@ -251,8 +252,8 @@ config service "changeip"
     option force_unit "hours"
     option check_interval "5"                                   
     option check_unit "minutes"                                 
-    option update_url "http://[USERNAME]:[PASSWORD]@nic.changeip.com/nic/update?u=[USERNAME]&p=[PASSWORD]&cmd=update&hostname=[DOMAIN]&ip=[IP]" 
-</code></pre>
+    option update_url "http://[USERNAME]:[PASSWORD]@nic.changeip.com/nic/update?u=[USERNAME]&p=[PASSWORD]&cmd=update&hostname=[DOMAIN]&ip=[IP]" </code></pre>
+
 debug ddns
 /usr/lib/ddns/dynamic_dns_updater.sh changeip
 /usr/lib/ddns/dynamic_dns_updater.sh systemns
