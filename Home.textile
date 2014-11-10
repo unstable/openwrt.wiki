@@ -24,7 +24,7 @@ vi /etc/shadowsocks.json
 <pre><code>
 {
         "server": "server.com",
-        "server_port": 1234,
+        "server_port": 8388,
         "local_port": 1080,
         "password": "password",
         "method": "rc4-md5"
@@ -36,7 +36,7 @@ vi /etc/ss-redir.json
 <pre><code> 
 {
         "server": "server.com",
-        "server_port": 7911,
+        "server_port": 8388,
         "local_port": 1081,
         "password": "password",
         "method": "rc4-md5"
