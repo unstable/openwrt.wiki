@@ -274,3 +274,5 @@ PPS:变砖抢救办法:
     命令行模式:tftp -i 192.168.1.1 put x:\foo.img
     或者其它GUI工具.
     http://www.shadowsoftware.net/shadowgameworld/downloads/tftp2.exe
+ 参考资料:
+ http://kb.netgear.com/app/answers/detail/a_id/22688/~/how-to-upload-firmware-to-a-wndr3700v2-router-using-tftp
